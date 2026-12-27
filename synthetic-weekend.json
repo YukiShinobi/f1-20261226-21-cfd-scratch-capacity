@@ -1,0 +1,27 @@
+{
+  "horizon_s": 100,
+  "capacity": {"bytes": 1000000, "inodes": 1000},
+  "reserve": {"bytes": 100000, "inodes": 100},
+  "baseline": {"bytes": 100000, "inodes": 100},
+  "jobs": [
+    {
+      "id": "mesh-a",
+      "start_s": 0,
+      "events": [
+        {"offset_s": 0, "delta": {"bytes": 250000, "inodes": 500}},
+        {"offset_s": 45, "delta": {"bytes": -250000, "inodes": -500}}
+      ]
+    },
+    {
+      "id": "solver-b",
+      "start_s": 20,
+      "events": [
+        {"offset_s": 0, "delta": {"bytes": 300000, "inodes": 400}},
+        {"offset_s": 20, "delta": {"bytes": 500000, "inodes": 1}},
+        {"offset_s": 30, "delta": {"bytes": -500000, "inodes": -1}},
+        {"offset_s": 35, "delta": {"bytes": -300000, "inodes": -400}}
+      ]
+    }
+  ],
+  "launch_options": {"id": "solver-b", "start_s": [70, 45, 40, 20, 30]}
+}
